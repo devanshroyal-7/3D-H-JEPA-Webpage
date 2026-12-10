@@ -18,14 +18,14 @@
   <meta property="og:title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
   <meta property="og:description" content="Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds.">
   <meta property="og:url" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/">
-  <meta property="og:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png">
+  <meta property="og:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_unified.png">
   <meta property="og:image:alt" content="Object-Centric Hierarchical JEPA Architecture">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
   <meta name="twitter:description" content="Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds.">
-  <meta name="twitter:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png">
+  <meta name="twitter:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_unified.png">
 
   <!-- Academic/Research Specific -->
   <meta name="citation_title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
@@ -94,7 +94,7 @@
     "datePublished": "2026-12-09",
     "publisher": {"@type": "Organization", "name": "Carnegie Mellon University (16-825 Learning for 3D Vision)"},
     "url": "https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/",
-    "image": "https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png",
+    "image": "https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_unified.png",
     "isAccessibleForFree": true,
     "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
@@ -149,6 +149,14 @@
                        class="external-link button is-normal is-rounded is-dark">
                       <span class="icon"><i class="fas fa-columns"></i></span>
                       <span>Slot Binding</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="#policy-demo"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-robot"></i></span>
+                      <span>Policy Agent</span>
                     </a>
                   </span>
 
@@ -229,21 +237,25 @@
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Zero-shot robotic manipulation requires world models that plan in metric 3D space. On unsegmented depth-camera point
-                clouds, extreme signal imbalance poses a central obstacle: on OGBench <code>cube-single</code>, the cube accounts for under 1%
-                of observed points while the table and arm dominate. Studying a two-level, object-centric joint-embedding predictive
-                architecture (JEPA) in this unsegmented regime yields four findings. First, action grounding (rather than the Gaussian
-                regularizer SIGReg) makes 3D latent planning work: latent-difference action decoding (LDAD) alone raises grid success
-                from 34.9% (SIGReg only) and 50.8% (LDAD + SIGReg) to 72.4%. Second, standard Slot Attention tiles the table (5.4%
-                cube-slot precision); combining plane thinning with finer encoder tokens binds the cube in two of three seeds (52.7%
-                and 59.6% precision), raising short-move success to 92.3% and 89.9% (vs. 76.2% baseline slots and 76.8% grid), though
-                that gain is unstable across seeds on held-out windows and two-cube transfer (roughly twofold over baselines) stems
-                mainly from finer tokens. Third, on 200-step official tasks, privileged 10-step expert subgoals let Level 1 solve
-                239/250 episodes (vs. 0/250 flat), whereas learned Level-2 subgoals stall (0–3/50 official, 2–7/50 expert final state)
-                due to random goal arm poses and planner exploitation, even when a deeper Level 2 with SIGReg matches or exceeds lifted
-                Level-1 cube prediction accuracy. Fourth, retrieving real training states along shortest paths on an 80k-state latent
-                graph (without privileged test-time state) solves 96/250 episodes toward the expert's final state, pointing to
-                realistic subgoals and task-aligned costs as the decisive bottleneck.
+                Zero-shot robotic manipulation benefits from world models that plan in closed loop directly in metric 3D space. On
+                unsegmented depth-camera point clouds, extreme signal imbalance poses a central obstacle: on OGBench
+                <code>cube-single</code>, the cube accounts for under 1% of points while the table and arm dominate. We organize our
+                study of a two-level, object-centric joint-embedding predictive architecture (JEPA) into <strong>World Modeling</strong>
+                and <strong>Evaluation and Comparisons</strong>. Under World Modeling, action grounding via latent-difference action
+                decoding (LDAD) enables 3D planning where isotropic Gaussian regularization (SIGReg) hurts it, raising non-slot grid
+                success from 34.9% to 72.4%. Standard Slot Attention tiles the table (5.4% cube-slot precision), whereas plane thinning
+                plus finer encoder tokens binds the cube in two of three seeds (52.7% and 59.6% precision) without labels, lifting
+                benchmark short-move success to 92.3% and 89.9% versus ~76% for baselines (with cross-seed variance on held-out windows
+                and two-cube gains driven mainly by token resolution). Under Evaluation and Comparisons, we evaluate the exact same
+                trained world model in two controller-matched regimes: directly via online cross-entropy method (CEM) planning with no
+                further training, and as a frozen backbone to train a separate policy agent. Using the world model directly with CEM
+                (against short-window CEM world models such as DLPSPC, plus the first full 250-episode official OGBench test of a 3D
+                JEPA CEM planner), privileged 10-step expert subgoals let Level-1 CEM solve 95.6% of official episodes versus 0.0%
+                flat, while learned Level-2 subgoals stall (0–6% official, 4–14% expert final) due to random goal arm poses and CEM
+                exploitation. Using the same world model as a frozen backbone for a separate amortized policy agent (against
+                policy-learning world models such as JEPA4R on official OGBench), one-level policy heads reach 67.2–74.4% official
+                success without simulator table deletion, and two-level heads lift learned Level 2 from 6.8% to 56.8% (baseline) and
+                4.0% to 63.2% (bound), though two levels still do not beat one level.
               </p>
             </div>
           </div>
@@ -251,24 +263,24 @@
 
         <div class="grid-4">
           <div class="finding-card">
-            <div class="kicker">Finding 01</div>
+            <div class="kicker">World Modeling · 01</div>
             <h3>LDAD Enables 3D Planning</h3>
-            <p>Replacing isotropic SIGReg with action-grounded LDAD raises grid planning on 315 moving windows from 34.9% to 72.4%.</p>
+            <p>Replacing isotropic SIGReg with action-grounded LDAD raises grid planning on 315 moving windows from 34.9% to 72.4% (slots: 34.6% to 77.8% / 66.3%).</p>
           </div>
           <div class="finding-card">
-            <div class="kicker">Finding 02</div>
+            <div class="kicker">World Modeling · 02</div>
             <h3>Label-Free Cube Binding</h3>
-            <p>RANSAC plane thinning plus finer stage-4 Utonia tokens binds the cube in 2/3 seeds (52.7%, 59.6% precision) with no table removal.</p>
+            <p>RANSAC plane thinning plus finer stage-4 Utonia tokens binds the cube in 2/3 seeds (52.7%, 59.6% precision) and reaches 92.3% / 89.9% on short moves.</p>
           </div>
           <div class="finding-card">
-            <div class="kicker">Finding 03</div>
-            <h3>Subgoals, Not Predictor Error</h3>
-            <p>Privileged 10-step subgoals reach 239/250 episodes; learned Level 2 stalls on random goal arm poses and CEM exploitation.</p>
+            <div class="kicker">Control · CEM (03)</div>
+            <h3>Zero-Training CEM on OGBench</h3>
+            <p>Privileged 10-step subgoals reach 95.6% official success (0.0% flat), while learned Level-2 CEM stalls (0–6%) on random goal arm poses and exploitation.</p>
           </div>
           <div class="finding-card">
-            <div class="kicker">Finding 04</div>
-            <h3>Graph Retrieval Breakthrough</h3>
-            <p>Retrieving real training states on an 80k-state latent graph solves 96/250 episodes without privileged test-time state.</p>
+            <div class="kicker">Control · Policy Agent (04)</div>
+            <h3>Frozen-Backbone Policy Heads</h3>
+            <p>Training an MLP policy on the same frozen 3D world model reaches 67.2–74.4% flat and 56.8–63.2% two-level official success without table deletion.</p>
           </div>
         </div>
       </div>
@@ -381,21 +393,23 @@
       </div>
     </section>
 
-    <!-- Method & Architecture Figures -->
+    <!-- World Modeling & Control Architecture -->
     <section class="section hero is-light" id="method">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Method &amp; Object-Centric Binding</h2>
-        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.25rem;">
-          Each depth cloud passes through label-free RANSAC plane thinning (retaining one table point per 10 cm cell) and
-          a partially fine-tuned Utonia backbone into 16 competing slots trained with prediction loss and LDAD.
+        <h2 class="title is-3 has-text-centered">World Modeling &amp; Closed-Loop Control</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 800px; margin: 0 auto 1.25rem;">
+          One common 3D JEPA world model is trained once from unsegmented depth clouds (RANSAC plane thinning, Utonia backbone,
+          16 competing slots, LDAD without SIGReg) and then evaluated either directly via online CEM with zero extra training
+          (<strong>Option A</strong>) or as a frozen backbone for training a separate amortized policy agent (<strong>Option B</strong>).
         </p>
 
         <figure class="fig-card">
-          <img src="static/images/pipeline_rss.png" alt="Object-centric hierarchical 3D JEPA architecture" />
+          <img src="static/images/pipeline_unified.png" alt="Unified object-centric hierarchical 3D JEPA with CEM and policy-head control" />
           <figcaption>
-            <strong>Architecture:</strong> 4,096 depth-camera points pass through plane thinning and Utonia (268 tokens) into 16
-            competing slots. Level 1 rolls out action blocks with predictor <em>P</em> for CEM planning, while Level 2 proposes
-            subgoals at a coarser temporal stride.
+            <strong>Unified Architecture:</strong> 4,096 depth-camera points pass through plane thinning and Utonia (268 tokens) into 16
+            slots (purple: cube slot). The exact same trained world model (<em>Z<sub>t</sub></em>, <em>P</em>, and optional Level 2) feeds
+            either <strong>Option A</strong> (online CEM planning, zero extra training) or <strong>Option B</strong> (a separate 3-layer MLP policy
+            agent trained on flattened frozen latents with zero test-time search).
           </figcaption>
         </figure>
 
@@ -410,58 +424,149 @@
       </div>
     </section>
 
-    <!-- Long-Horizon Results Table -->
+    <!-- Evaluation & Official OGBench Comparisons -->
     <section class="section" id="results">
       <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Long-Horizon Official OGBench Results</h2>
-        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.5rem;">
-          Evaluated across the 250 official 200-step OGBench <code>cube-single</code> episodes (5 tasks &times; 50 episodes) and
-          the 50-episode diagnostic subset (episodes 0–9 per task).
+        <h2 class="title is-3 has-text-centered">Evaluation &amp; Official OGBench Comparisons</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 800px; margin: 0 auto 1.5rem;">
+          Direct, controller-matched comparisons across all 250 official 200-step OGBench <code>cube-single</code> episodes (5 tasks &times; 50
+          episodes, 4 cm success threshold). Online CEM uses the trained world model with zero extra training; the policy agent
+          freezes that exact world model and trains a separate MLP policy on cached latents.
         </p>
 
         <div class="table-container box">
           <table class="table is-striped is-hoverable is-fullwidth">
             <thead>
               <tr>
-                <th>Subgoal Source</th>
+                <th>Condition (all 250 official episodes)</th>
                 <th>Level-1 Model</th>
-                <th class="has-text-right">Official Goal</th>
-                <th class="has-text-right">Expert's Final State</th>
+                <th class="has-text-right">CEM (%)</th>
+                <th class="has-text-right">Policy Head (%)</th>
+                <th class="has-text-right">Paired <em>p</em></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Flat (final goal, 250 eps)</td>
+                <td>Flat, official goal</td>
                 <td>Baseline slots</td>
-                <td class="has-text-right">0 / 250</td>
+                <td class="has-text-right">0.0</td>
+                <td class="has-text-right"><strong>74.4</strong> (73.6, 66.8)</td>
                 <td class="has-text-right">--</td>
               </tr>
               <tr>
-                <td>Hierarchy baseline (<em>s</em>=5, <em>T</em><sub>2</sub>=4)</td>
-                <td>Baseline slots</td>
-                <td class="has-text-right">17 / 250</td>
+                <td>Flat, official goal</td>
+                <td>Bound slots</td>
+                <td class="has-text-right">2.0<sup>&dagger;</sup></td>
+                <td class="has-text-right"><strong>67.2</strong></td>
                 <td class="has-text-right">--</td>
               </tr>
               <tr>
-                <td>Expert subgoals, <em>S</em>=10 (privileged reference)</td>
+                <td>Learned Level 2 (<em>s</em>=5, official goal)</td>
+                <td>Baseline slots</td>
+                <td class="has-text-right">6.8</td>
+                <td class="has-text-right"><strong>56.8</strong></td>
+                <td class="has-text-right">1.3&times;10<sup>&minus;5*</sup></td>
+              </tr>
+              <tr>
+                <td>Learned Level 2 (<em>s</em>=2, 6L 10k, official)</td>
+                <td>Bound slots</td>
+                <td class="has-text-right">4.0<sup>&dagger;</sup></td>
+                <td class="has-text-right"><strong>63.2</strong></td>
+                <td class="has-text-right">0.33<sup>*</sup></td>
+              </tr>
+              <tr>
+                <td>Expert subgoals, <em>S</em>=25</td>
                 <td>Baseline / Bound slots</td>
-                <td class="has-text-right">228 / 250 &nbsp;/&nbsp; <strong>239 / 250</strong></td>
+                <td class="has-text-right">36.4 / 31.2</td>
+                <td class="has-text-right"><strong>93.6</strong> / <strong>94.0</strong></td>
                 <td class="has-text-right">--</td>
               </tr>
               <tr>
-                <td>Learned Level 2 (6L–12L, <em>s</em>=2, &plusmn;SIGReg; eps 0–9)</td>
-                <td>Bound slots</td>
-                <td class="has-text-right">0–3 / 50</td>
-                <td class="has-text-right">2–7 / 50</td>
-              </tr>
-              <tr>
-                <td><strong>Graph subgoals (real training states, 250 eps)</strong></td>
-                <td>Bound slots</td>
-                <td class="has-text-right">6 / 50 (eps 0–9)</td>
-                <td class="has-text-right"><strong>96 / 250</strong></td>
+                <td>Expert subgoals, <em>S</em>=10 (privileged ref.)</td>
+                <td>Baseline / Bound slots</td>
+                <td class="has-text-right">91.2 / 95.6</td>
+                <td class="has-text-right"><strong>97.6</strong> / <strong>97.6</strong></td>
+                <td class="has-text-right">--</td>
               </tr>
             </tbody>
           </table>
+          <p class="is-size-7 has-text-grey" style="margin-top: 0.5rem;">
+            Parentheses on baseline flat show extra seeds (2, 3); <sup>&dagger;</sup> marks the 50-episode diagnostic slice (episodes 0–9 per task).
+            <sup>*</sup> Exact two-sided McNemar test comparing two-level vs. one-level flat policy heads (56.8% vs. 74.4% baseline; 63.2% vs. 67.2% bound).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policy Agent in Action (Placeholders for Benny's rollout captures / viewers) -->
+    <section class="section hero is-light" id="policy-demo">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Policy Agent in Action (Rollout Showcase)</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.25rem;">
+          Closed-loop rollouts of the separate amortized MLP policy agent trained on the frozen 3D JEPA world model
+          (<code>static/images/</code> or interactive Viser bundles ready to drop in).
+        </p>
+
+        <div class="policy-grid">
+          <!-- PLACEHOLDER 1 (Benny): Replace .policy-stage with <img> / interactive viewer for 1-level flat policy rollout -->
+          <div class="policy-card">
+            <div class="policy-stage">
+              <div class="policy-stage-box">
+                <i class="fas fa-robot"></i>
+                <span class="policy-stage-label">Rollout Placeholder · 1-Level Flat Policy</span>
+                <span class="policy-stage-path">static/images/policy_flat_rollout.gif</span>
+              </div>
+            </div>
+            <div class="policy-card-body">
+              <div class="policy-card-head">
+                <h3>One-Level Flat Policy Agent</h3>
+                <span class="policy-badge">74.4% / 67.2%</span>
+              </div>
+              <p class="policy-note">
+                Unrolls 2 action blocks (10 steps) through frozen <em>P</em> conditioned on flattened <code>[Z_t, Z_g]</code> without simulator table deletion.
+              </p>
+            </div>
+          </div>
+
+          <!-- PLACEHOLDER 2 (Benny): Replace .policy-stage with <img> / interactive viewer for 2-level policy rollout -->
+          <div class="policy-card">
+            <div class="policy-stage">
+              <div class="policy-stage-box">
+                <i class="fas fa-layer-group"></i>
+                <span class="policy-stage-label">Rollout Placeholder · 2-Level Policy</span>
+                <span class="policy-stage-path">static/images/policy_l2_rollout.gif</span>
+              </div>
+            </div>
+            <div class="policy-card-body">
+              <div class="policy-card-head">
+                <h3>Two-Level Policy Agent</h3>
+                <span class="policy-badge">63.2% / 56.8%</span>
+              </div>
+              <p class="policy-note">
+                Top residual MLP predicts next Level-2 subgoal while the Level-1 head tracks it, solving all five tasks where Level-2 CEM stalls.
+              </p>
+            </div>
+          </div>
+
+          <!-- PLACEHOLDER 3 (Benny): Replace .policy-stage with <img> / interactive viewer for CEM vs Policy side-by-side -->
+          <div class="policy-card">
+            <div class="policy-stage">
+              <div class="policy-stage-box">
+                <i class="fas fa-code-branch"></i>
+                <span class="policy-stage-label">Rollout Placeholder · CEM vs. Policy</span>
+                <span class="policy-stage-path">static/images/cem_vs_policy_rollout.gif</span>
+              </div>
+            </div>
+            <div class="policy-card-body">
+              <div class="policy-card-head">
+                <h3>Same World Model: CEM vs. Policy</h3>
+                <span class="policy-badge">0.0% &rarr; 74.4%</span>
+              </div>
+              <p class="policy-note">
+                Side-by-side episode on the identical frozen checkpoint showing online CEM failing on distant goals while the policy head succeeds.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
