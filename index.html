@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
+  <meta name="description" content="3D-H-JEPA: Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds (CMU 16-825).">
+  <meta name="keywords" content="3D-H-JEPA, JEPA, Slot Attention, 3D Point Clouds, Robotic Manipulation, OGBench, RANSAC, Utonia, Carnegie Mellon University">
+  <meta name="author" content="Devansh Royal J., Benny Zhu, Sri Datta B., Parth Burujwale">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CMU 16-825 Learning for 3D Vision">
+  <meta property="og:title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
+  <meta property="og:description" content="Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds.">
+  <meta property="og:url" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/">
+  <meta property="og:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png">
+  <meta property="og:image:alt" content="Object-Centric Hierarchical JEPA Architecture">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
+  <meta name="twitter:description" content="Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds.">
+  <meta name="twitter:image" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds">
+  <meta name="citation_author" content="J., Devansh Royal">
+  <meta name="citation_author" content="Zhu, Benny">
+  <meta name="citation_author" content="B., Sri Datta">
+  <meta name="citation_author" content="Burujwale, Parth">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="CMU 16-825 Learning for 3D Vision">
+  <meta name="citation_pdf_url" content="https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/pdfs/3D_H_JEPA_Report.pdf">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/viewer.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds",
+    "description": "Action-grounded hierarchical JEPA planning and label-free object-centric slot binding on unsegmented depth-camera point clouds.",
+    "author": [
+      {"@type": "Person", "name": "Devansh Royal J.", "affiliation": {"@type": "Organization", "name": "Carnegie Mellon University"}},
+      {"@type": "Person", "name": "Benny Zhu", "affiliation": {"@type": "Organization", "name": "Carnegie Mellon University"}},
+      {"@type": "Person", "name": "Sri Datta B.", "affiliation": {"@type": "Organization", "name": "Carnegie Mellon University"}},
+      {"@type": "Person", "name": "Parth Burujwale", "affiliation": {"@type": "Organization", "name": "Carnegie Mellon University"}}
+    ],
+    "datePublished": "2026-12-09",
+    "publisher": {"@type": "Organization", "name": "Carnegie Mellon University (16-825 Learning for 3D Vision)"},
+    "url": "https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/",
+    "image": "https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/static/images/pipeline_rss.png",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds</h1>
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Devansh Royal J.,</span>
+                <span class="author-block">Benny Zhu,</span>
+                <span class="author-block">Sri Datta B.,</span>
+                <span class="author-block">Parth Burujwale</span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Carnegie Mellon University<br>16-825 Learning for 3D Vision</span>
+              </div>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <span class="link-block">
+                    <a href="static/pdfs/3D_H_JEPA_Report.pdf" target="_blank" rel="noopener"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                      <span>Report PDF</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="#ogbench-viewer"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-cube"></i></span>
+                      <span>3D Trajectory</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="#slot-binding"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-columns"></i></span>
+                      <span>Slot Binding</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="https://github.com/devanshroyal-7/3D-H-JEPA" target="_blank" rel="noopener"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fab fa-github"></i></span>
+                      <span>Code</span>
+                    </a>
+                  </span>
+
+                  <span class="link-block">
+                    <a href="#BibTeX"
+                       class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon"><i class="fas fa-quote-right"></i></span>
+                      <span>BibTeX</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive OGBench 3D Trajectory Viewer (Replaces static video teaser) -->
+    <section class="section" id="ogbench-viewer" style="padding-top: 1.5rem;">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Interactive OGBench 3D Trajectory Viewer</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.5rem;">
+          Explore an unsegmented OGBench <code>cube-single</code> episode directly in 3D WebGL. Drag to orbit, scroll to zoom,
+          and toggle RANSAC plane thinning in place without resetting your camera or playback step.
+        </p>
+
+        <div class="viewer-card">
+          <div class="viewer-bar">
+            <label class="toggle-control">
+              <input type="checkbox" id="v1-ransac-toggle" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span>Plane Thinning (RANSAC 10 cm)</span>
+            </label>
+            <div class="viewer-meta">
+              <span><span class="legend-dot" style="background: var(--v-teal);"></span>End-Effector Trail</span>
+              <span><span class="legend-dot" style="background: var(--v-amber);"></span>Cube Trajectory</span>
+              <button type="button" id="v1-trails" class="viewer-btn">Trails: ON</button>
+              <button type="button" id="v1-reset-cam" class="viewer-btn">Reset Cam</button>
+            </div>
+          </div>
+
+          <div id="host-main-viewer" class="viewer-frame" aria-label="Interactive OGBench 3D Point Cloud Viewer"></div>
+
+          <div class="playback-bar">
+            <button type="button" id="v1-play" class="viewer-btn primary">Pause</button>
+            <input type="range" id="v1-scrub" min="0" max="50" value="0" aria-label="Trajectory step scrubber" />
+            <span class="playback-readout" id="v1-readout">t = 000 / 199 · 4096 pts</span>
+            <select id="v1-speed" class="speed-select" aria-label="Playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+
+          <div class="viewer-caption">
+            <strong>Live 3D Playback:</strong> Episode 14 from OGBench <code>cube_single_unsegmented.zarr</code> (54.6 cm cube displacement).
+            Switch instantaneously between the raw 4,096-point depth observation (where the cube accounts for under 1% of points) and the RANSAC plane-thinned cloud.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract & Four Core Findings -->
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Zero-shot robotic manipulation requires world models that plan in metric 3D space. On unsegmented depth-camera point
+                clouds, extreme signal imbalance poses a central obstacle: on OGBench <code>cube-single</code>, the cube accounts for under 1%
+                of observed points while the table and arm dominate. Studying a two-level, object-centric joint-embedding predictive
+                architecture (JEPA) in this unsegmented regime yields four findings. First, action grounding (rather than the Gaussian
+                regularizer SIGReg) makes 3D latent planning work: latent-difference action decoding (LDAD) alone raises grid success
+                from 34.9% (SIGReg only) and 50.8% (LDAD + SIGReg) to 72.4%. Second, standard Slot Attention tiles the table (5.4%
+                cube-slot precision); combining plane thinning with finer encoder tokens binds the cube in two of three seeds (52.7%
+                and 59.6% precision), raising short-move success to 92.3% and 89.9% (vs. 76.2% baseline slots and 76.8% grid), though
+                that gain is unstable across seeds on held-out windows and two-cube transfer (roughly twofold over baselines) stems
+                mainly from finer tokens. Third, on 200-step official tasks, privileged 10-step expert subgoals let Level 1 solve
+                239/250 episodes (vs. 0/250 flat), whereas learned Level-2 subgoals stall (0–3/50 official, 2–7/50 expert final state)
+                due to random goal arm poses and planner exploitation, even when a deeper Level 2 with SIGReg matches or exceeds lifted
+                Level-1 cube prediction accuracy. Fourth, retrieving real training states along shortest paths on an 80k-state latent
+                graph (without privileged test-time state) solves 96/250 episodes toward the expert's final state, pointing to
+                realistic subgoals and task-aligned costs as the decisive bottleneck.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="finding-card">
+            <div class="kicker">Finding 01</div>
+            <h3>LDAD Enables 3D Planning</h3>
+            <p>Replacing isotropic SIGReg with action-grounded LDAD raises grid planning on 315 moving windows from 34.9% to 72.4%.</p>
+          </div>
+          <div class="finding-card">
+            <div class="kicker">Finding 02</div>
+            <h3>Label-Free Cube Binding</h3>
+            <p>RANSAC plane thinning plus finer stage-4 Utonia tokens binds the cube in 2/3 seeds (52.7%, 59.6% precision) with no table removal.</p>
+          </div>
+          <div class="finding-card">
+            <div class="kicker">Finding 03</div>
+            <h3>Subgoals, Not Predictor Error</h3>
+            <p>Privileged 10-step subgoals reach 239/250 episodes; learned Level 2 stalls on random goal arm poses and CEM exploitation.</p>
+          </div>
+          <div class="finding-card">
+            <div class="kicker">Finding 04</div>
+            <h3>Graph Retrieval Breakthrough</h3>
+            <p>Retrieving real training states on an 80k-state latent graph solves 96/250 episodes without privileged test-time state.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivating Slot Attention: Side-by-Side Synced Comparison -->
+    <section class="section" id="slot-binding">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Motivating Slot Attention: Without vs. With RANSAC</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 800px; margin: 0 auto 1.5rem;">
+          Standard Slot Attention tiles the dense table plane and merges the cube with the arm. Pairing RANSAC plane
+          thinning with finer encoder tokens isolates the cube into a single purple slot. <strong>Orbit, pan, or zoom either
+          viewport</strong>: both 3D views and the live cube-slot precision graph share one locked camera and playback clock.
+        </p>
+
+        <div class="viewer-card">
+          <div class="viewer-bar">
+            <div class="sync-pill">
+              <span class="sync-dot"></span>
+              Camera &amp; Playback: LOCKED (Orbit &middot; Pan &middot; Zoom)
+            </div>
+            <div class="viewer-meta">
+              <span><span class="legend-dot" style="background: #6d28d9;"></span>Cube-Assigned Slot</span>
+              <span><span class="legend-dot" style="background: #dc2626;"></span>Cube Points</span>
+              <span><span class="legend-dot" style="background: var(--v-teal);"></span>Gripper</span>
+              <button type="button" id="btn-reset-sync" class="viewer-btn">Reset Cameras</button>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-pane">
+              <div class="pane-head">
+                <span>Without RANSAC (Standard Slot Attention)</span>
+                <span class="pane-badge bad">5.4% all-frame prec.</span>
+              </div>
+              <div id="host-no-ransac" class="compare-frame" aria-label="Slot Attention Without RANSAC"></div>
+            </div>
+
+            <div class="compare-pane">
+              <div class="pane-head">
+                <span>With RANSAC + Finer Tokens (Bound Slots)</span>
+                <span class="pane-badge good">52.7% / 59.6% prec.</span>
+              </div>
+              <div id="host-with-ransac" class="compare-frame" aria-label="Slot Attention With RANSAC Plane Thinning"></div>
+            </div>
+          </div>
+
+          <div class="playback-bar">
+            <button type="button" id="v2-play" class="viewer-btn primary">Pause</button>
+            <input type="range" id="v2-scrub" min="0" max="50" value="0" aria-label="Comparison step scrubber" />
+            <span class="playback-readout" id="v2-readout">t = 000 / 199</span>
+            <select id="v2-speed" class="speed-select" aria-label="Shared comparison playback speed">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+
+          <div class="precision-panel">
+            <div class="precision-header">
+              <h3>Live Cube-Slot Precision (Cube Tokens / Total Tokens in Cube Slot)</h3>
+              <div class="telemetry-pills">
+                <span class="t-pill" id="prec-step">t = 000 / 199</span>
+                <span class="t-pill" id="prec-disp">Cube disp: 0.0 cm</span>
+                <span class="t-pill" id="prec-ee">Gripper&ndash;cube: 58.1 cm</span>
+                <span class="t-pill apart" id="prec-apart">Apart Frame (&ge;15 cm)</span>
+              </div>
+            </div>
+
+            <div class="bars-wrap">
+              <div class="bar-row">
+                <span>Without RANSAC (4,096 pts)</span>
+                <div class="bar-track">
+                  <div class="bar-fill no-ransac" id="bar-no-ransac" style="width: 3.6%;"></div>
+                  <div class="threshold-line" title="50% Binding Threshold"></div>
+                </div>
+                <span class="bar-val" id="val-no-ransac">3.6%</span>
+              </div>
+              <div class="bar-row">
+                <span>With RANSAC + Finer Tokens</span>
+                <div class="bar-track">
+                  <div class="bar-fill with-ransac" id="bar-with-ransac" style="width: 56.1%;"></div>
+                  <div class="threshold-line" title="50% Binding Threshold"></div>
+                </div>
+                <span class="bar-val" id="val-with-ransac" style="color: #6d28d9;">56.1%</span>
+              </div>
+            </div>
+
+            <div class="prec-chart-wrap">
+              <svg id="prec-svg" class="prec-svg" viewBox="0 0 800 135" preserveAspectRatio="none" aria-label="Live cube-slot precision over trajectory">
+                <line x1="0" y1="67.5" x2="800" y2="67.5" stroke="#141934" stroke-opacity="0.25" stroke-dasharray="5 5" />
+                <text x="6" y="62" font-size="10" fill="#5a6078">50% binding threshold</text>
+                <path id="path-no-ransac" fill="none" stroke="#94a3b8" stroke-width="2.2" />
+                <path id="path-with-ransac" fill="none" stroke="#6d28d9" stroke-width="2.6" />
+                <line id="playhead-line" x1="0" y1="0" x2="0" y2="135" stroke="#2563eb" stroke-width="1.8" />
+                <circle id="dot-no-ransac" cx="0" cy="130" r="4" fill="#64748b" />
+                <circle id="dot-with-ransac" cx="0" cy="60" r="4.5" fill="#6d28d9" />
+              </svg>
+            </div>
+
+            <div class="summary-strip">
+              <span class="summary-chip"><strong>All-frame precision:</strong> 5.4% &rarr; 52.7% / 59.6%</span>
+              <span class="summary-chip"><strong>Apart-frame cube+gripper overlap:</strong> 65% &rarr; 2%</span>
+              <span class="summary-chip"><strong>Short cube moves:</strong> 76.2% &rarr; 92.3% / 89.9%</span>
+              <span class="summary-chip" id="prec-source-note">Grounded preview on OGBench Episode 14</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method & Architecture Figures -->
+    <section class="section hero is-light" id="method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method &amp; Object-Centric Binding</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.25rem;">
+          Each depth cloud passes through label-free RANSAC plane thinning (retaining one table point per 10 cm cell) and
+          a partially fine-tuned Utonia backbone into 16 competing slots trained with prediction loss and LDAD.
+        </p>
+
+        <figure class="fig-card">
+          <img src="static/images/pipeline_rss.png" alt="Object-centric hierarchical 3D JEPA architecture" />
+          <figcaption>
+            <strong>Architecture:</strong> 4,096 depth-camera points pass through plane thinning and Utonia (268 tokens) into 16
+            competing slots. Level 1 rolls out action blocks with predictor <em>P</em> for CEM planning, while Level 2 proposes
+            subgoals at a coarser temporal stride.
+          </figcaption>
+        </figure>
+
+        <figure class="fig-card">
+          <img src="static/images/slot_binding_rss.png" alt="Slot binding comparison between baseline and bound slots" />
+          <figcaption>
+            <strong>Slot Binding:</strong> Standard Slot Attention tiles the dense table and merges the cube with the gripper
+            (65% co-occupancy on apart frames). Plane thinning plus finer tokens isolates the cube (52% apart-frame precision, 2%
+            co-occupancy) while keeping the table in the cloud.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Long-Horizon Results Table -->
+    <section class="section" id="results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Long-Horizon Official OGBench Results</h2>
+        <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.5rem;">
+          Evaluated across the 250 official 200-step OGBench <code>cube-single</code> episodes (5 tasks &times; 50 episodes) and
+          the 50-episode diagnostic subset (episodes 0–9 per task).
+        </p>
+
+        <div class="table-container box">
+          <table class="table is-striped is-hoverable is-fullwidth">
+            <thead>
+              <tr>
+                <th>Subgoal Source</th>
+                <th>Level-1 Model</th>
+                <th class="has-text-right">Official Goal</th>
+                <th class="has-text-right">Expert's Final State</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Flat (final goal, 250 eps)</td>
+                <td>Baseline slots</td>
+                <td class="has-text-right">0 / 250</td>
+                <td class="has-text-right">--</td>
+              </tr>
+              <tr>
+                <td>Hierarchy baseline (<em>s</em>=5, <em>T</em><sub>2</sub>=4)</td>
+                <td>Baseline slots</td>
+                <td class="has-text-right">17 / 250</td>
+                <td class="has-text-right">--</td>
+              </tr>
+              <tr>
+                <td>Expert subgoals, <em>S</em>=10 (privileged reference)</td>
+                <td>Baseline / Bound slots</td>
+                <td class="has-text-right">228 / 250 &nbsp;/&nbsp; <strong>239 / 250</strong></td>
+                <td class="has-text-right">--</td>
+              </tr>
+              <tr>
+                <td>Learned Level 2 (6L–12L, <em>s</em>=2, &plusmn;SIGReg; eps 0–9)</td>
+                <td>Bound slots</td>
+                <td class="has-text-right">0–3 / 50</td>
+                <td class="has-text-right">2–7 / 50</td>
+              </tr>
+              <tr>
+                <td><strong>Graph subgoals (real training states, 250 eps)</strong></td>
+                <td>Bound slots</td>
+                <td class="has-text-right">6 / 50 (eps 0–9)</td>
+                <td class="has-text-right"><strong>96 / 250</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX Citation -->
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <i class="fas fa-copy"></i>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@misc{jonnala2026objectcentric,
+  title  = {Object-Centric Hierarchical JEPA Planning from Unsegmented Point Clouds},
+  author = {Devansh Royal J. and Benny Zhu and Sri Datta B. and Parth Burujwale},
+  year   = {2026},
+  note   = {CMU 16-825 Course Project Report},
+  url    = {https://devanshroyal-7.github.io/3D-H-JEPA-Webpage/}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br>
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="static/js/viser_web.js"></script>
+</body>
+</html>
