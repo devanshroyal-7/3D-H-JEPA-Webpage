@@ -498,24 +498,21 @@
       </div>
     </section>
 
-    <!-- Policy Agent in Action (Placeholders for Benny's rollout captures / viewers) -->
+    <!-- Policy Agent in Action (rollout GIFs) -->
     <section class="section hero is-light" id="policy-demo">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Policy Agent in Action (Rollout Showcase)</h2>
         <p class="subtitle is-6 has-text-centered" style="max-width: 780px; margin: 0 auto 1.25rem;">
-          Closed-loop rollouts of the separate amortized MLP policy agent trained on the frozen 3D JEPA world model
-          (<code>static/images/</code> or interactive Viser bundles ready to drop in).
+          Closed-loop rollouts of the separate amortized MLP policy agent trained on the frozen 3D JEPA world model, on official
+          OGBench <code>cube-single</code> episodes with the official goal. Real simulator frames; the green box marks the target
+          for the viewer only (the agent's goal is the rendered goal scene, with markers hidden).
         </p>
 
         <div class="policy-grid">
-          <!-- PLACEHOLDER 1 (Benny): Replace .policy-stage with <img> / interactive viewer for 1-level flat policy rollout -->
+          <!-- One-level flat policy rollout -->
           <div class="policy-card">
-            <div class="policy-stage">
-              <div class="policy-stage-box">
-                <i class="fas fa-robot"></i>
-                <span class="policy-stage-label">Rollout Placeholder · 1-Level Flat Policy</span>
-                <span class="policy-stage-path">static/images/policy_flat_rollout.gif</span>
-              </div>
+            <div class="policy-stage has-media">
+              <img src="static/images/policy_flat_rollout.gif" alt="One-level policy head rollout: the arm picks up the cube and places it on the green target (OGBench cube-single, task 5, success at step 77)" loading="lazy" />
             </div>
             <div class="policy-card-body">
               <div class="policy-card-head">
@@ -528,14 +525,10 @@
             </div>
           </div>
 
-          <!-- PLACEHOLDER 2 (Benny): Replace .policy-stage with <img> / interactive viewer for 2-level policy rollout -->
+          <!-- Two-level policy rollout -->
           <div class="policy-card">
-            <div class="policy-stage">
-              <div class="policy-stage-box">
-                <i class="fas fa-layer-group"></i>
-                <span class="policy-stage-label">Rollout Placeholder · 2-Level Policy</span>
-                <span class="policy-stage-path">static/images/policy_l2_rollout.gif</span>
-              </div>
+            <div class="policy-stage has-media">
+              <img src="static/images/policy_l2_rollout.gif" alt="Two-level policy head rollout on bound slots with a learned Level 2 (task 4, success at step 58)" loading="lazy" />
             </div>
             <div class="policy-card-body">
               <div class="policy-card-head">
@@ -548,14 +541,10 @@
             </div>
           </div>
 
-          <!-- PLACEHOLDER 3 (Benny): Replace .policy-stage with <img> / interactive viewer for CEM vs Policy side-by-side -->
-          <div class="policy-card">
-            <div class="policy-stage">
-              <div class="policy-stage-box">
-                <i class="fas fa-code-branch"></i>
-                <span class="policy-stage-label">Rollout Placeholder · CEM vs. Policy</span>
-                <span class="policy-stage-path">static/images/cem_vs_policy_rollout.gif</span>
-              </div>
+          <!-- CEM vs. policy, side by side (full width) -->
+          <div class="policy-card is-wide">
+            <div class="policy-stage has-media">
+              <img src="static/images/cem_vs_policy_rollout.gif" alt="Same episode and world model side by side: online CEM fails after 200 steps, the policy head succeeds at step 76" loading="lazy" />
             </div>
             <div class="policy-card-body">
               <div class="policy-card-head">

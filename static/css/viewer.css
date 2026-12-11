@@ -464,7 +464,7 @@
 /* Policy-in-action rollout placeholder cards */
 .policy-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   margin-top: 16px;
 }
@@ -498,6 +498,22 @@
   gap: 8px;
   border-top: 3px solid var(--v-accent);
   position: relative;
+}
+
+.policy-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.policy-stage.has-media {
+  aspect-ratio: auto;
+  padding: 0;
+  background: #0f172a;
+}
+
+.policy-stage.has-media img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .policy-stage-box {
